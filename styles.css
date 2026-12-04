@@ -1,0 +1,251 @@
+/*
+ * SPDX-FileCopyrightText: 2026 UHCP Project
+ * SPDX-License-Identifier: GPL-3.0-only
+ * See LICENSES/GPL-3.0-only.txt for the full license text.
+ */
+
+:root {
+  color-scheme: dark;
+  --ink: #a7a9ef;
+  --rule: rgb(167 169 239 / 0.32);
+  --wash: rgb(167 169 239 / 0.08);
+  color: var(--ink);
+  background: #000;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(calc(-100% - 1.5rem));
+  border: 1px solid currentColor;
+  color: inherit;
+  background: #000;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.opening-frame,
+.landing {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
+
+.opening-frame {
+  --hint-size: 2.75rem;
+  --hint-inset: max(0.75rem, env(safe-area-inset-bottom));
+  --hint-clearance: calc(2 * (var(--hint-size) + var(--hint-inset) + 0.5rem));
+  position: relative;
+}
+
+.scroll-hint {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--hint-inset);
+  inline-size: var(--hint-size);
+  block-size: var(--hint-size);
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.scroll-hint::before,
+.scroll-hint::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.scroll-hint::before {
+  inline-size: 0;
+  block-size: 1rem;
+  border-inline-start: 2px solid currentColor;
+}
+
+.scroll-hint::after {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: translateY(0.17rem) rotate(45deg);
+}
+
+.scroll-hint:hover {
+  background-color: var(--wash);
+}
+
+.scroll-hint:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.landing {
+  padding: clamp(2.5rem, 8vh, 7.5rem) clamp(1.25rem, 6vw, 5rem);
+}
+
+.landing:focus {
+  outline: none;
+}
+
+.content {
+  inline-size: min(100%, 43rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 8.25vw, 4.75rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+  overflow-wrap: anywhere;
+}
+
+h1 span {
+  display: block;
+}
+
+.motto {
+  margin: 1.65rem 0 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  font-weight: 550;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.intro {
+  margin: 1rem 0 0;
+  max-inline-size: 38ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  max-inline-size: 32rem;
+  margin-block-start: 2rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.resources a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3.25rem;
+  padding-inline: 0.1rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+.resources a:hover {
+  text-decoration-thickness: 2px;
+  background-color: var(--wash);
+}
+
+.resources a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.brand-mark {
+  display: block;
+  inline-size: min(74vw, 33rem, 64vh);
+  inline-size: min(74vw, 33rem, 64svh);
+  block-size: auto;
+  max-block-size: max(1px, calc(100vh - var(--hint-clearance)));
+  max-block-size: max(1px, calc(100svh - var(--hint-clearance)));
+  object-fit: contain;
+  /* Match --ink while preserving the original PNG's transparency. */
+  filter: brightness(0) invert(56.05%) sepia(100%) hue-rotate(200.2deg) saturate(148%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-enhanced .opening {
+    min-block-size: 132vh;
+    min-block-size: 132svh;
+  }
+
+  .scroll-enhanced .opening-frame {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .scroll-enhanced .brand-mark {
+    opacity: var(--logo-opacity, 1);
+    transform: translateY(var(--logo-lift, 0px)) scale(var(--logo-scale, 1));
+  }
+
+  .scroll-enhanced .content {
+    opacity: var(--content-opacity, 0);
+    transform: translateY(var(--content-lift, 1.5rem));
+  }
+
+  .scroll-enhanced .scroll-hint {
+    opacity: calc(1 - var(--content-opacity, 0));
+  }
+
+  .scroll-enhanced .scroll-hint[data-faded]:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .scroll-enhanced .scroll-hint:focus-visible {
+    opacity: 1;
+  }
+
+  .scroll-enhanced .landing:target .content,
+  .scroll-enhanced .landing:focus .content,
+  .scroll-enhanced .landing:focus-within .content {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .motto {
+    margin-block-start: 1.25rem;
+  }
+
+  .resources {
+    margin-block-start: 1.5rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .resources {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .brand-mark {
+    filter: brightness(0);
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .brand-mark {
+    filter: brightness(0) invert(100%);
+  }
+}
