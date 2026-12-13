@@ -1,8 +1,10 @@
-# UHCP Project website
+# Universal Human Cognition Project (UHCP)
 
-This is the static GitHub Pages site for the Universal Human Communication Protocol. It introduces UHCP and links to the specification and application guide.
+“Beyond Artificial” is the slogan of the Universal Human Cognition Project (UHCP). This static GitHub Pages site introduces Universal Human Cognition (UHC), the autonomous, dynamic neural network under development at UHCP. It also provides access to the original Universal Human Communication Protocol and its resources.
 
-Open [index.html](index.html) locally to preview the site. To publish from this repository, use the repository root as the GitHub Pages source. The document links in `index.html` point to the `uhcp-specification` and `uhcp-practice` repositories under the configured `uhcp-project` account.
+Open [index.html](index.html) locally to preview the site. For GitHub Pages, extract the archive contents (including `.nojekyll`) to the publishing branch and select its root as the source. The site uses plain HTML, CSS and JavaScript and requires no build step.
+
+The [project overview](index.html#projects) links to the [UHC neural network](index.html#network) and the [communication protocol](index.html#protocol). The original `#protocol` address still opens the protocol section. Its specification and practical application guide remain in their original GitHub repositories and require an internet connection.
 
 ## Licensing
 
@@ -12,4 +14,4 @@ Open [index.html](index.html) locally to preview the site. To publish from this 
 | Human-readable website copy and this README | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | `assets/uhcp-logo.png` and embedded copies of the logo | [UHCP Project Logo Usage](LOGO-USAGE.md) |
 
-Use **UHCP Project** for attribution. The standalone HTML preview contains copies of the website code, copy, and logo under the same respective terms.
+Use **UHCP Project** for attribution.

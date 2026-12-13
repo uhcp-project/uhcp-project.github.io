@@ -107,7 +107,8 @@ body {
   inline-size: min(100%, 43rem);
 }
 
-h1 {
+h1,
+h2 {
   margin: 0;
   font-size: clamp(1.75rem, 8.25vw, 4.75rem);
   font-weight: 650;
@@ -116,7 +117,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-h1 span {
+h2 span {
   display: block;
 }
 
@@ -145,7 +146,12 @@ h1 span {
   border-block-start: 1px solid var(--rule);
 }
 
-.resources a {
+.project-home {
+  margin-block-end: 0.5rem;
+}
+
+.resources a,
+.project-home {
   display: inline-flex;
   align-items: center;
   min-block-size: 3.25rem;
@@ -158,12 +164,14 @@ h1 span {
   text-underline-offset: 0.28em;
 }
 
-.resources a:hover {
+.resources a:hover,
+.project-home:hover {
   text-decoration-thickness: 2px;
   background-color: var(--wash);
 }
 
-.resources a:focus-visible {
+.resources a:focus-visible,
+.project-home:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
