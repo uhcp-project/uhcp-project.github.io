@@ -12,6 +12,6 @@ The [project overview](index.html#projects) links to the [UHC neural network](in
 |---|---|
 | Website markup in `index.html`, stylesheet `styles.css`, and script `scroll.js` | [GNU GPL version 3 only](LICENSES/GPL-3.0-only.txt) |
 | Human-readable website copy and this README | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
-| `assets/uhcp-logo.png` and embedded copies of the logo | [UHCP Project Logo Usage](LOGO-USAGE.md) |
+| `assets/uhcp-logo.png` and embedded copies of the logo | [Universal Human Cognition Project (UHCP) Logo Usage](LOGO-USAGE.md) |
 
-Use **UHCP Project** for attribution.
+Use **Universal Human Cognition Project (UHCP)** for attribution.

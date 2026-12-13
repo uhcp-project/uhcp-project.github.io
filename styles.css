@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 UHCP Project
+ * SPDX-FileCopyrightText: 2026 Universal Human Cognition Project (UHCP)
  * SPDX-License-Identifier: GPL-3.0-only
  * See LICENSES/GPL-3.0-only.txt for the full license text.
  */
