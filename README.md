@@ -4,7 +4,7 @@
 
 Open [index.html](index.html) locally to preview the site. For GitHub Pages, extract the archive contents (including `.nojekyll`) to the publishing branch and select its root as the source. The site uses plain HTML, CSS and JavaScript and requires no build step.
 
-The [project overview](index.html#projects) links to the [UHC neural network](index.html#network) and the [communication protocol](index.html#protocol). The original `#protocol` address still opens the protocol section. Its specification and practical application guide remain in their original GitHub repositories and require an internet connection.
+The [project overview](index.html#projects) links to the [UHC neural network](index.html#network) and the [communication protocol](index.html#protocol). GitHub Pages hosts the English and German editions of the [UHC specification](https://uhcp-project.github.io/uhc-specification/), the [UHCP specification](https://uhcp-project.github.io/uhcp-specification/) and the [practical application guide](https://uhcp-project.github.io/uhcp-practice/).
 
 ## Licensing
 
